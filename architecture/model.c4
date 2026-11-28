@@ -21,7 +21,7 @@ model {
       }
     }
     redis_cart = datastore 'redis-cart' {  // helm-chart/templates/cartservice.yaml:100
-      technology 'redis:alpine@sha256:2afba59292f25f5d1af200496db41bea2c6c816b059f57ae74703a50a03a27d0, or Memorystore for Redis'
+      technology 'redis:alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb, or Memorystore for Redis'
       metadata {
         resource 'redis-cart'
       }
