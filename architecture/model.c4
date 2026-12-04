@@ -23,6 +23,7 @@ model {
     redis_cart = datastore 'redis-cart' {  // helm-chart/templates/cartservice.yaml:100
       technology 'redis:alpine@sha256:8096655e437712b07503796fb64d81359256cfcff0ab29d95a7da72863786efb, or Memorystore for Redis'
       metadata {
+        only_writes_from 'cartservice' // from the project's docs (portal #468)
         resource 'redis-cart'
       }
     }
@@ -53,6 +54,7 @@ model {
     frontend = service 'frontend' {  // helm-chart/templates/frontend.yaml:23
       technology 'Go · gorilla/mux'
       metadata {
+        never_calls 'redis-cart' // from the project's docs (portal #468)
         code 'src/frontend/**'
         otel_service 'frontend'
         resource 'frontend'
